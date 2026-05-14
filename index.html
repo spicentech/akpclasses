@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.K.P TUITION CLASSES | Future Ready</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-blue: #000b1a;
+            --electric-blue: #0072ff;
+            --neon-cyan: #00d4ff;
+            --glow-light: rgba(0, 212, 255, 0.5);
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body { 
+            background-color: var(--dark-blue); 
+            color: var(--white); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Lighting Effects */
+        .hero {
+            height: 100vh;
+            background: radial-gradient(circle at center, #003366 0%, #000b1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Animated Background Glow */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--electric-blue);
+            filter: blur(150px);
+            top: 20%;
+            left: 10%;
+            z-index: 0;
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move { from { transform: translate(0,0); } to { transform: translate(100px, 100px); } }
+
+        .hero-content { z-index: 1; }
+
+        .hero h1 { 
+            font-size: clamp(2.5rem, 10vw, 5rem); 
+            text-transform: uppercase; 
+            background: linear-gradient(to bottom, #fff 30%, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .admission-tag {
+            background: var(--electric-blue);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 0 20px var(--electric-blue);
+            margin: 20px 0;
+            display: inline-block;
+        }
+
+        /* Course Cards with Glassmorphism */
+        .container { max-width: 1200px; margin: auto; padding: 80px 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 40px var(--glow-light);
+            transform: translateY(-10px);
+        }
+
+        .card h3 { color: var(--neon-cyan); margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* Tech Features Section */
+        .features-bar {
+            background: linear-gradient(90deg, transparent, rgba(0, 114, 255, 0.1), transparent);
+            padding: 40px 0;
+            margin: 50px 0;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-box { text-align: center; padding: 20px; }
+        .feature-box i { font-size: 2.5rem; color: var(--neon-cyan); margin-bottom: 10px; text-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* Updated Form Styles with Fixed Visibility */
+.form-wrapper {
+    background: linear-gradient(145deg, #001a33, #000b1a);
+    padding: 50px;
+    border-radius: 30px;
+    border: 1px solid var(--electric-blue);
+    max-width: 600px;
+    margin: 50px auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+input, select { 
+    width: 100%; 
+    padding: 15px; 
+    margin-bottom: 20px; 
+    background: rgba(255,255,255,0.05); 
+    border: 1px solid #1a3a5a; 
+    color: white; /* This makes typed text white */
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* This specifically fixes the visibility of the dropdown items */
+select option {
+    background-color: #000b1a; /* Dark background for the list */
+    color: white;             /* White text for the list */
+    padding: 10px;
+}
+
+input:focus, select:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px var(--glow-light);
+    background: rgba(255,255,255,0.1);
+}
+
+.submit-btn {
+    width: 100%; 
+    background: linear-gradient(45deg, var(--electric-blue), var(--neon-cyan));
+    color: white; 
+    border: none; 
+    padding: 18px; 
+    font-weight: bold; 
+    font-size: 1.1rem;
+    cursor: pointer; 
+    border-radius: 10px; 
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+        input, select { 
+            width: 100%; padding: 15px; margin-bottom: 20px; 
+            background: rgba(255,255,255,0.05); 
+            border: 1px solid #1a3a5a; color: white; border-radius: 10px;
+        }
+
+        .submit-btn {
+            width: 100%; background: linear-gradient(45deg, var(--electric-blue), var(--neon-cyan));
+            color: white; border: none; padding: 18px; font-weight: bold; font-size: 1.1rem;
+            cursor: pointer; border-radius: 10px; transition: 0.3s;
+        }
+        .submit-btn:hover { box-shadow: 0 0 30px var(--neon-cyan); letter-spacing: 2px; }
+
+        /* Footer */
+        footer {
+            background: #00050a;
+            padding: 80px 20px 30px;
+            border-top: 2px solid var(--electric-blue);
+        }
+
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; max-width: 1200px; margin: auto; }
+        
+        .contact-pill {
+            display: block;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--white);
+            border-left: 4px solid var(--neon-cyan);
+            transition: 0.3s;
+        }
+
+        .contact-pill:hover { background: var(--electric-blue); transform: translateX(10px); }
+
+        .map-link { color: var(--neon-cyan); font-weight: bold; text-decoration: none; }
+        
+        .legal-bar {
+            text-align: center; margin-top: 60px; padding-top: 20px;
+            border-top: 1px solid #112233; font-size: 0.85rem; color: #556677;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="admission-tag">ADMISSION OPEN 2026</div>
+            <h1>A.K.P TUITION CLASSES</h1>
+            <p style="font-size: 1.4rem; color: #aaa;">"The Future of Learning is Here"</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 50px; font-size: 2.5rem;">OUR PROGRAMS</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Foundation</h3>
+                <p>Prep to 3rd Standard<br>Strong Basics for Young Minds</p>
+            </div>
+            <div class="card">
+                <h3>Middle School</h3>
+                <p>1st to 8th Standard<br><b>All Subjects Covered</b></p>
+            </div>
+            <div class="card">
+                <h3>High School</h3>
+                <p>9th & 10th Standard<br><b>Specialists in Maths & Science</b></p>
+            </div>
+            <div class="card">
+                <h3>Sr. Secondary</h3>
+                <p>11th & 12th Standard<br><b>Advanced Mathematics</b></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Center Images Placeholder -->
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 30px;">INSIDE OUR CENTER</h2>
+        <div class="grid">
+            <div class="card" style="height: 250px; overflow:hidden; padding: 0;">
+                <img src="1.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Smart Class">
+                <p style="position: absolute; bottom: 10px; width: 100%; text-align: center; background: rgba(0,0,0,0.7);">Our Computer Lab</p>
+            </div>
+            <div class="card" style="height: 250px; overflow:hidden; padding: 0;">
+                <img src="2.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Classroom">
+                <p style="position: absolute; bottom: 10px; width: 100%; text-align: center; background: rgba(0,0,0,0.7);">Smart Classroom</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="features-bar">
+        <div class="feature-box"><i class="fas fa-microchip"></i><p>Smart Tech Class</p></div>
+        <div class="feature-box"><i class="fas fa-shield-alt"></i><p>CCTV Secured</p></div>
+        <div class="feature-box"><i class="fas fa-snowflake"></i><p>Fully AC Center</p></div>
+        <div class="feature-box"><i class="fas fa-user-graduate"></i><p>100% Focus</p></div>
+    </section>
+
+    <!-- Updated Form with Static 91 Prefix -->
+<div class="form-wrapper">
+    <h2 style="text-align: center; margin-bottom: 30px; color: var(--neon-cyan);">ENROLL FOR SUCCESS</h2>
+    
+    <form id="admission-form">
+        <input type="text" id="student_name" name="name" placeholder="Student's Full Name" required>
+        
+        <!-- Phone Input with fixed 91 -->
+        <div style="display: flex; margin-bottom: 20px;">
+            <span style="background: rgba(255,255,255,0.1); border: 1px solid #1a3a5a; border-right: none; padding: 15px; border-radius: 10px 0 0 10px; color: var(--neon-cyan); font-weight: bold;">91</span>
+            <input type="tel" id="student_phone" name="phone_raw" placeholder="10 Digit Mobile Number" 
+                   pattern="[0-9]{10}" maxlength="10" required 
+                   style="border-radius: 0 10px 10px 0; margin-bottom: 0;">
+        </div>
+        
+        <select id="student_class" name="class" required>
+            <option value="" disabled selected>Select Your Class</option>
+            <option value="Prep-3rd">Prep - 3rd</option>
+            <option value="1st-8th">1st - 8th (All Subjects)</option>
+            <option value="9th-10th">9th & 10th (Maths/Sci)</option>
+            <option value="11th-12th">11th & 12th (Maths)</option>
+            <option value="Computer">Computer Courses</option>
+        </select>
+        
+        <button type="submit" class="submit-btn" id="submit-text">SECURE MY ADMISSION</button>
+    </form>
+    
+    <div id="success-msg" style="display:none; text-align:center; margin-top:20px; color:var(--neon-cyan); font-weight:bold;">
+        <i class="fas fa-magic"></i> SUCCESS! Check your Whatsapp, we just sent a welcome note.
+    </div>
+</div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-box">
+                <h3 style="color: var(--neon-cyan);">A.K.P TUITION CLASSES</h3>
+                <p>Transforming students into experts with individual attention and modern technology.</p>
+                <br>
+                <a href="https://maps.app.goo.gl/WmqW98nBq6V6W8eX8" target="_blank" class="map-link">
+                    <i class="fas fa-map-marker-alt"></i> Satyam enclave, Lal Kuan, Ghaziabad
+                </a>
+            </div>
+            <div class="footer-box">
+                <h3 style="color: var(--neon-cyan);">QUICK CONNECT</h3>
+                <a href="tel:09717984458" class="contact-pill"><i class="fas fa-phone-alt"></i> +91 9717984458</a>
+                <a href="tel:7042249513" class="contact-pill"><i class="fas fa-phone-alt"></i> +91 7042249513</a>
+                <a href="mailto:contact@akpclasses.com" class="contact-pill"><i class="fas fa-envelope"></i> Send an Email</a>
+            </div>
+            <div class="footer-box">
+                <h3 style="color: var(--neon-cyan);">OPEN HOURS</h3>
+                <p>Monday - Saturday</p>
+                <p>Morning: 08:00 AM - Night: 08:00 PM</p>
+                <p style="margin-top: 10px; color: var(--neon-cyan);">Admission Desk Open Now!</p>
+            </div>
+        </div>
+
+        <div class="legal-bar">
+            <p>&copy; 2026 A.K.P TUITION CLASSES & COMPUTER INSTITUTE. | All Rights Reserved.</p>
+            <p>Security Policy: 24/7 CCTV Monitoring | Data Privacy Guaranteed.</p>
+            <p>Designed by <a href="https://spicentech.netlify.app" style="text-decoration: none; color: #ff5733">SPICEN TECH</a></p>
+        </div>
+    </footer>
+<script>
+    const form = document.getElementById('admission-form');
+    const submitBtn = document.getElementById('submit-text');
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('student_name').value;
+        const rawPhone = document.getElementById('student_phone').value;
+        const studentClass = document.getElementById('student_class').value;
+
+        // Combine to get the 91XXXXXXXXXX format
+        const formattedPhone = "91" + rawPhone;
+
+        submitBtn.innerText = "🚀 PROCESSING...";
+        submitBtn.disabled = true;
+
+        // Prepare data for SheetDB / Excel
+        const formData = new FormData();
+        formData.append("name", name);
+        formData.append("phone", formattedPhone); // Saves as 91__________
+        formData.append("class", studentClass);
+
+        try {
+            // 1. SAVE TO EXCEL (SheetDB)
+            await fetch('https://sheetdb.io/api/v1/24ffsqorxgfx4', {
+                method: 'POST',
+                body: formData
+            });
+
+            // 2. SEND THE FREE SMS (TextBee)
+            // Replace with your Device ID and API Key
+            const DEVICE_ID = 'YOUR_DEVICE_ID';
+            const API_KEY = 'YOUR_API_KEY';
+
+            await fetch(`https://api.textbee.dev/api/v1/gateway/devices/${DEVICE_ID}/send-sms`, {
+                method: 'POST',
+                headers: {
+                    'x-api-key': API_KEY,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    recipients: [formattedPhone],
+                    message: `Welcome to A.K.P TUITION CLASSES, ${name}! We've received your details for ${studentClass}. Get ready to master the world of technology!`
+                })
+            });
+
+            // 3. SUCCESS UI
+            form.reset();
+            submitBtn.innerText = "ADMISSION SECURED!";
+            document.getElementById('success-msg').style.display = "block";
+
+        } catch (error) {
+            console.error("Error:", error);
+            submitBtn.innerText = "TRY AGAIN";
+            submitBtn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
